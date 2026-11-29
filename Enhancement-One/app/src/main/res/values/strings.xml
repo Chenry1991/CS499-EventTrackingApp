@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Application name. -->
+    <string name="app_name">EventTrackingApp</string>
+
+    <!-- Login screen. -->
+    <string name="event_tracker_title">Event Tracker</string>
+    <string name="welcome_back">Welcome Back</string>
+    <string name="username">Username</string>
+    <string name="password">Password</string>
+    <string name="log_in">Log In</string>
+    <string name="create_account">Create Account</string>
+
+    <!-- Create Account screen. -->
+    <string name="account_instructions">Enter your information in the fields below</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="phone_number">Phone Number</string>
+    <string name="username_requirements">Must be 5+ characters.</string>
+    <string name="password_requirements">Must be 8+ characters with a letter, number, and symbol.</string>
+    <string name="phone_requirements">Must be a 10-digit U.S. phone number.</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Upcoming Events screen. -->
+    <string name="upcoming_events">Upcoming Events</string>
+    <string name="upcoming_events_instructions">View and manage your scheduled events</string>
+    <string name="add_event">Add Event</string>
+    <string name="event">Event</string>
+    <string name="date">Date</string>
+    <string name="time">Time</string>
+    <string name="action">Action</string>
+    <string name="edit_delete">Edit/Delete</string>
+    <string name="no_events">No events to display.</string>
+    <string name="delete">Delete</string>
+    <string name="log_out">Log Out</string>
+
+    <!-- Add/Edit Event screen. -->
+    <string name="add_edit_event">Add or Edit Event</string>
+    <string name="event_instructions">Enter the information for your event</string>
+    <string name="event_name">Event Name</string>
+    <string name="event_date">Event Date</string>
+    <string name="event_time">Event Time</string>
+    <string name="event_details">Event Details</string>
+    <string name="save">Save</string>
+
+    <!-- Recurring events. -->
+    <string name="repeat_label">Repeat</string>
+    <string name="repeat_until_label">Repeat Until (Optional)</string>
+    <string name="repeat_end_hint">No end date (repeats forever)</string>
+    <string name="clear_repeat_end">Clear End Date</string>
+    <string name="recurring_edit_notice">Changes to this event will apply to the entire recurring series, not just this occurrence.</string>
+
+    <!-- Recurrence options must match the Java frequency order. -->
+    <string-array name="event_repeat_options">
+        <item>None</item>
+        <item>Daily</item>
+        <item>Weekly</item>
+        <item>Monthly</item>
+    </string-array>
+
+    <!-- SMS Permission screen. -->
+    <string name="sms_notifications">SMS Notifications</string>
+    <string name="sms_instructions">Choose how you would like to receive reminders</string>
+
+    <string name="sms_message">
+        Event Tracker can send a text message reminder on the day of your scheduled event.
+        To do this, the application needs permission to send SMS messages.
+    </string>
+
+    <string name="sms_permission_info">
+        If you choose not to allow SMS access, the application will continue to work normally,
+        but text message reminders will not be available.
+    </string>
+
+    <string name="allow_sms">Allow SMS Notifications</string>
+    <string name="continue_without_notifications">Continue Without Notifications</string>
+    <string name="continue_button">Continue</string>
+    <string name="sms_enabled">SMS notifications are enabled.</string>
+    <string name="sms_disabled">SMS notifications are disabled.</string>
+
+</resources>
