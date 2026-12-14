@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Defines the main layout for the account creation screen. -->
+<!-- Uses constraints to position elements relative to each other. -->
+<!-- Fills the available screen space. -->
+<!-- Uses a light background and adds padding around the content. -->
+<!-- Associates the layout preview with CreateAccountActivity. -->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/createAccountLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F7FA"
+    android:padding="24dp"
+    tools:context=".CreateAccountActivity">
+
+	<!-- Screen title. -->
+	<!-- Retrieves the title from the string resources. -->
+	<!-- Adjusts the width and height to fit the text. -->
+	<!-- Displays the title in bold purple text. -->
+	<!-- Centers the title horizontally within the parent layout. -->
+	<!-- Adds spacing between the top of the screen and the title. -->
+	<TextView
+        android:id="@+id/tvCreateAccountTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="60dp"
+        android:text="@string/create_account"
+        android:textColor="#6750A4"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+	<!-- Instructions for the user. -->
+	<!-- Explains that the user must enter their account information. -->
+	<!-- Retrieves the instructions from the string resources. -->
+	<!-- Displays the instructions in dark gray text. -->
+	<!-- Positions the instructions below the screen title. -->
+	<!-- Uses a horizontal bias to position the text near the center. -->
+	<TextView
+        android:id="@+id/tvCreateAccountInstructions"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/account_instructions"
+        android:textColor="#444444"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.493"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvCreateAccountTitle" />
+
+	<!-- Purple divider under the instructions. -->
+	<!-- Separates the screen instructions from the account form. -->
+	<!-- Uses a fixed width and height for a consistent appearance. -->
+	<!-- Centers the divider horizontally within the parent layout. -->
+	<!-- Positions the divider below the instructions. -->
+	<View
+        android:id="@+id/createAccountDivider"
+        android:layout_width="190dp"
+        android:layout_height="2dp"
+        android:layout_marginTop="12dp"
+        android:background="#6750A4"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvCreateAccountInstructions" />
+
+	<!-- Card that groups the account fields. -->
+	<!-- Uses the start and end constraints to determine the card width. -->
+	<!-- Expands vertically to accommodate the form content. -->
+	<!-- Adds margins around the card. -->
+	<!-- Uses a white background and rounded corners. -->
+	<!-- Adds elevation to distinguish the card from the screen background. -->
+	<!-- Positions the card below the divider. -->
+	<!-- Adds a thin gray border around the card. -->
+	<com.google.android.material.card.MaterialCardView
+        android:id="@+id/createAccountCard"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="28dp"
+        android:layout_marginEnd="20dp"
+        app:cardBackgroundColor="#FFFFFF"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/createAccountDivider"
+        app:strokeColor="#DDDDDD"
+        app:strokeWidth="1dp">
+
+		<!-- Groups the account input fields, requirements, and buttons. -->
+		<!-- Fills the available width within the card. -->
+		<!-- Arranges the form elements vertically. -->
+		<!-- Adds padding between the card edges and the form content. -->
+		<LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+			<!-- New username. -->
+			<!-- Provides a field for entering a new username. -->
+			<!-- Identifies the field as a new username for autofill services. -->
+			<!-- Displays a hint when the field is empty. -->
+			<!-- Allows Android autofill services to interact with the field. -->
+			<!-- Uses a standard text input keyboard. -->
+			<!-- Sets a minimum height to make the field easier to select. -->
+			<!-- Uses dark text and a purple hint color. -->
+			<EditText
+                android:id="@+id/etNewUsername"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints="newUsername"
+                android:hint="@string/username"
+                android:importantForAutofill="yes"
+                android:inputType="text"
+                android:minHeight="48dp"
+                android:textColor="#212121"
+                android:textColorHint="#6750A4" />
+
+			<!-- Username requirements. -->
+			<!-- Informs the user of the minimum username length. -->
+			<!-- Retrieves the requirements from the string resources. -->
+			<!-- Uses smaller gray text to distinguish the requirements from the input field. -->
+			<!-- The activity performs the actual username validation. -->
+			<TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/username_requirements"
+                android:textColor="#666666"
+                android:textSize="12sp" />
+
+			<!-- New password. -->
+			<!-- Provides a field for entering a new password. -->
+			<!-- Adds spacing between the username requirements and password field. -->
+			<!-- Identifies the field as a new password for autofill services. -->
+			<!-- Displays a password hint when the field is empty. -->
+			<!-- Uses a password input type to conceal entered characters. -->
+			<!-- Maintains a consistent minimum input field height. -->
+			<EditText
+                android:id="@+id/etNewPassword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:autofillHints="newPassword"
+                android:hint="@string/password"
+                android:importantForAutofill="yes"
+                android:inputType="textPassword"
+                android:minHeight="48dp"
+                android:textColor="#212121"
+                android:textColorHint="#6750A4" />
+
+			<!-- Password requirements. -->
+			<!-- Informs the user of the minimum password length. -->
+			<!-- Explains the required combination of letters, numbers, and symbols. -->
+			<!-- Retrieves the requirements from the string resources. -->
+			<!-- Maintains the same text styling as the username requirements. -->
+			<!-- The activity performs the actual password validation. -->
+			<TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/password_requirements"
+                android:textColor="#666666"
+                android:textSize="12sp" />
+
+			<!-- Password confirmation. -->
+			<!-- Provides a field for entering the password a second time. -->
+			<!-- Adds spacing above the confirmation field. -->
+			<!-- Supports autofill for the new password. -->
+			<!-- Displays a hint identifying the confirmation field. -->
+			<!-- Conceals the entered password characters. -->
+			<!-- The activity verifies that both entered passwords match. -->
+			<EditText
+                android:id="@+id/etConfirmPassword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:autofillHints="newPassword"
+                android:hint="@string/confirm_password"
+                android:importantForAutofill="yes"
+                android:inputType="textPassword"
+                android:minHeight="48dp"
+                android:textColor="#212121"
+                android:textColorHint="#6750A4" />
+
+			<!-- Phone number for SMS reminders. -->
+			<!-- Provides a field for entering the user's phone number. -->
+			<!-- Adds spacing between the confirmation and phone number fields. -->
+			<!-- Identifies the field as a phone number for autofill services. -->
+			<!-- Displays a phone number hint when the field is empty. -->
+			<!-- Uses a keyboard designed for entering phone numbers. -->
+			<!-- Maintains consistent input field height and colors. -->
+			<EditText
+                android:id="@+id/etPhoneNumber"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:autofillHints="phone"
+                android:hint="@string/phone_number"
+                android:importantForAutofill="yes"
+                android:inputType="phone"
+                android:minHeight="48dp"
+                android:textColor="#212121"
+                android:textColorHint="#6750A4" />
+
+			<!-- Phone number requirements. -->
+			<!-- Informs the user that a 10-digit U.S. phone number is required. -->
+			<!-- Retrieves the requirements from the string resources. -->
+			<!-- Maintains consistent styling with the other requirement messages. -->
+			<!-- The activity validates the phone number before creating the account. -->
+			<TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/phone_requirements"
+                android:textColor="#666666"
+                android:textSize="12sp" />
+
+			<!-- Creates the new account. -->
+			<!-- Provides a button for submitting the entered account information. -->
+			<!-- The activity validates the information before saving the account. -->
+			<!-- Fills the available width within the assigned margins. -->
+			<!-- Adds spacing between the input fields and the button. -->
+			<!-- Retrieves the button text from the string resources. -->
+			<!-- Preserves the capitalization defined in the string resource. -->
+			<Button
+                android:id="@+id/btnSubmitAccount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="28dp"
+                android:layout_marginTop="28dp"
+                android:layout_marginEnd="28dp"
+                android:text="@string/create_account"
+                android:textAllCaps="false" />
+
+			<!-- Returns to the login screen. -->
+			<!-- Allows the user to leave without creating an account. -->
+			<!-- Maintains the same horizontal margins as the submit button. -->
+			<!-- Adds spacing between the submit and cancel buttons. -->
+			<!-- Retrieves the cancel button text from the string resources. -->
+			<!-- Preserves the capitalization defined in the string resource. -->
+			<Button
+                android:id="@+id/btnCancelAccount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="28dp"
+                android:layout_marginTop="14dp"
+                android:layout_marginEnd="28dp"
+                android:text="@string/cancel"
+                android:textAllCaps="false" />
+
+		</LinearLayout>
+
+	</com.google.android.material.card.MaterialCardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Defines the layout for the filtering and sorting dialog. -->
+<!-- Fills the available width of the dialog. -->
+<!-- Adjusts the height to accommodate the available options. -->
+<!-- Arranges the filtering and sorting sections vertically. -->
+<!-- Adds padding around the dialog content. -->
+<!-- Uses a light background consistent with the other screens. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="#F5F7FA">
+
+	<!-- Allows users to filter events by category. -->
+	<!-- Displays the heading for the filtering section. -->
+	<!-- Retrieves the heading from the string resources. -->
+	<!-- Uses bold purple text to distinguish the section. -->
+	<!-- Adds spacing between the heading and filtering options. -->
+	<TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/filter_events"
+        android:textColor="#6750A4"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
+
+	<!-- Groups the available event filtering options. -->
+	<!-- Allows only one filtering option to be selected at a time. -->
+	<!-- Uses an ID that allows UpcomingEventsActivity to retrieve the selected option. -->
+	<!-- Arranges the filtering options vertically. -->
+	<!-- The activity restores the previously applied filter when the dialog opens. -->
+	<RadioGroup
+        android:id="@+id/rgEventFilter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+		<!-- Allows the user to display all loaded event occurrences. -->
+		<!-- Includes both one-time and recurring events. -->
+		<!-- Does not apply an additional category filter to the search results. -->
+		<!-- Retrieves the option label from the string resources. -->
+		<!-- Selects this option by default. -->
+		<RadioButton
+            android:id="@+id/rbAllEvents"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/all_events"
+            android:checked="true" />
+
+		<!-- Allows the user to display upcoming events. -->
+		<!-- Includes events scheduled for today or later. -->
+		<!-- EventSearchService compares event dates with today's date. -->
+		<!-- Retrieves the option label from the string resources. -->
+		<RadioButton
+            android:id="@+id/rbUpcomingEvents"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/upcoming_events" />
+
+		<!-- Allows the user to display only one-time events. -->
+		<!-- Includes events that do not have a recurrence frequency. -->
+		<!-- EventSearchService checks whether the recurrence frequency is null. -->
+		<!-- Retrieves the option label from the string resources. -->
+		<RadioButton
+            android:id="@+id/rbOneTimeEvents"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/one_time_events" />
+
+		<!-- Allows the user to display only recurring events. -->
+		<!-- Includes events that have a recurrence frequency. -->
+		<!-- EventSearchService checks whether the recurrence frequency is not null. -->
+		<!-- Retrieves the option label from the string resources. -->
+		<RadioButton
+            android:id="@+id/rbRecurringEvents"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/recurring_events" />
+
+	</RadioGroup>
+
+	<!-- Separates filtering from sorting. -->
+	<!-- Extends across the available width of the dialog. -->
+	<!-- Uses a fixed height to create a thin divider. -->
+	<!-- Adds spacing above and below the divider. -->
+	<!-- Uses a light gray background to distinguish the sections. -->
+	<View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        android:background="#DADCE0" />
+
+	<!-- Allows users to sort events by date or name. -->
+	<!-- Displays the heading for the sorting section. -->
+	<!-- Retrieves the heading from the string resources. -->
+	<!-- Uses the same styling as the filtering section heading. -->
+	<!-- Adds spacing between the heading and sorting options. -->
+	<TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/sort_events"
+        android:textColor="#6750A4"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
+
+	<!-- Groups the available event sorting options. -->
+	<!-- Allows only one sorting option to be selected at a time. -->
+	<!-- Uses an ID that allows UpcomingEventsActivity to retrieve the selected option. -->
+	<!-- Arranges the sorting options vertically. -->
+	<!-- The activity restores the previously applied sorting option when the dialog opens. -->
+	<!-- Sorting is performed after searching and filtering. -->
+	<RadioGroup
+        android:id="@+id/rgEventSort"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+		<!-- Allows the user to sort events from earliest to latest. -->
+		<!-- EventSearchService uses a comparator to sort events by date. -->
+		<!-- Events with the same date are sorted by time. -->
+		<!-- Retrieves the option label from the string resources. -->
+		<!-- Selects this sorting option by default. -->
+		<RadioButton
+            android:id="@+id/rbDateAscending"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/sort_date_ascending"
+            android:checked="true" />
+
+		<!-- Allows the user to sort events from latest to earliest. -->
+		<!-- EventSearchService first sorts the events in ascending order. -->
+		<!-- Reverses the sorted list to produce descending order. -->
+		<!-- Retrieves the option label from the string resources. -->
+		<RadioButton
+            android:id="@+id/rbDateDescending"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/sort_date_descending" />
+
+		<!-- Allows the user to sort event names alphabetically from A to Z. -->
+		<!-- EventSearchService uses a comparator to compare event names. -->
+		<!-- Ignores differences in uppercase and lowercase letters when sorting. -->
+		<!-- Retrieves the option label from the string resources. -->
+		<RadioButton
+            android:id="@+id/rbNameAscending"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/sort_name_ascending" />
+
+		<!-- Allows the user to sort event names alphabetically from Z to A. -->
+		<!-- EventSearchService first sorts the event names in ascending order. -->
+		<!-- Reverses the sorted list to produce descending alphabetical order. -->
+		<!-- Retrieves the option label from the string resources. -->
+		<RadioButton
+            android:id="@+id/rbNameDescending"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/sort_name_descending" />
+
+	</RadioGroup>
+
+</LinearLayout>

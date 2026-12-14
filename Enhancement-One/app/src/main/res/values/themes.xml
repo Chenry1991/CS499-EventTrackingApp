@@ -1,0 +1,23 @@
+<!-- Defines the themes used throughout the application.
+     Allows application-wide styling to be managed in one location. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+	<!-- Base application theme. -->
+	<!-- Inherits the Material 3 theme.
+         Supports both light and dark modes.
+         Removes the default action bar so each screen can use its own layout. -->
+	<style name="Base.Theme.EventTrackingApp" parent="Theme.Material3.DayNight.NoActionBar">
+
+		<!-- Customize your light theme here. -->
+		<!-- Provides an example of how to override the primary theme color.
+             Currently commented out, so the default theme color is used. -->
+		<!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+
+	</style>
+
+	<!-- Defines the main application theme.
+         Inherits the settings from the base application theme.
+         Allows additional theme settings to be added in the future. -->
+	<style name="Theme.EventTrackingApp" parent="Base.Theme.EventTrackingApp" />
+
+</resources>

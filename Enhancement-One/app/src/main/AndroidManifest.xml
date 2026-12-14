@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Defines the application settings, permissions, and activities. -->
+<!-- Declares the Android namespace used by the manifest attributes. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+	<!-- Declares the permission needed to send SMS messages. -->
+	<!-- The user must also grant this permission while using the app. -->
+	<uses-permission android:name="android.permission.SEND_SMS" />
+
+	<!-- Declares the device's telephony feature. -->
+	<!-- Allows the app to be installed on devices without telephony support. -->
+	<uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
+
+	<!-- Defines the application-wide settings. -->
+	<!-- Allows application data to be backed up. -->
+	<!-- References the rules that control data backup and transfer. -->
+	<!-- Defines the application name and launcher icons. -->
+	<!-- Enables support for right-to-left layouts. -->
+	<!-- Applies the Event Tracking App theme throughout the application. -->
+	<application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.EventTrackingApp">
+
+		<!-- Defines the login screen. -->
+		<!-- Allows the Android launcher to open the activity. -->
+		<!-- Resizes the screen when the keyboard is displayed. -->
+		<activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+
+			<!-- Identifies the activity that opens when the app is launched. -->
+			<intent-filter>
+
+				<!-- Identifies the main entry point of the application. -->
+				<action android:name="android.intent.action.MAIN" />
+
+				<!-- Makes the activity accessible through the device launcher. -->
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+
+		</activity>
+
+		<!-- Defines the screen used to create a new user account. -->
+		<!-- Prevents other applications from directly opening this activity. -->
+		<!-- Resizes the screen when the keyboard is displayed. -->
+		<activity
+            android:name=".CreateAccountActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+		<!-- Defines the screen used to display upcoming events. -->
+		<!-- Prevents other applications from directly opening this activity. -->
+		<!-- Resizes the screen when the keyboard is displayed. -->
+		<activity
+            android:name=".UpcomingEventsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+		<!-- Defines the screen used to create or modify an event. -->
+		<!-- Prevents other applications from directly opening this activity. -->
+		<!-- Resizes the screen to keep form fields accessible when typing. -->
+		<activity
+            android:name=".AddEditEventActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+		<!-- Defines the screen used to manage the user's SMS permission choice. -->
+		<!-- Prevents other applications from directly opening this activity. -->
+		<!-- Resizes the screen when the keyboard is displayed. -->
+		<activity
+            android:name=".SmsPermissionActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+	</application>
+
+</manifest>

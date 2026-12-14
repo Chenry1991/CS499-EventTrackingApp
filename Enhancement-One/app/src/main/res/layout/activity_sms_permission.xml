@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Main container for the SMS permission screen.
+     Allows the user to scroll when the content exceeds the screen height.
+     Fills the available screen space.
+     Uses a light background consistent with the other screens.
+     Associates the layout with SmsPermissionActivity in the layout editor. -->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F7FA"
+    android:fillViewport="true"
+    tools:context=".SmsPermissionActivity">
+
+	<!-- Arranges the screen elements vertically.
+         Uses the full available width of the screen.
+         Allows the height to expand based on the content.
+         Adds 24dp of padding around the screen content. -->
+	<LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+		<!-- Screen title. -->
+		<!-- Displays the SMS notifications screen title.
+             Retrieves the title from the string resources.
+             Centers the title horizontally on the screen.
+             Adds 36dp of spacing above the title.
+             Uses a large, bold, purple font. -->
+		<TextView
+            android:id="@+id/tvSmsTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="36dp"
+            android:text="@string/sms_notifications"
+            android:textColor="#6750A4"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+
+		<!-- Screen instructions. -->
+		<!-- Provides instructions for the SMS permission screen.
+             Retrieves the instructions from the string resources.
+             Centers the element horizontally on the screen.
+             Centers the text within the element.
+             Adds 12dp of spacing below the title.
+             Uses a smaller, dark gray font. -->
+		<TextView
+            android:id="@+id/tvSmsInstructions"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:text="@string/sms_instructions"
+            android:textColor="#444444"
+            android:textSize="16sp" />
+
+		<!-- Purple divider. -->
+		<!-- Separates the screen heading from the permission information.
+             Uses a fixed width of 102dp and a height of 2dp.
+             Centers the divider horizontally on the screen.
+             Adds spacing below the instructions.
+             Uses the same purple color as the screen title. -->
+		<View
+            android:layout_width="102dp"
+            android:layout_height="2dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:background="#6750A4" />
+
+		<!-- Permission information card. -->
+		<!-- Groups the SMS permission information and action buttons.
+             Uses a white background to distinguish the card.
+             Allows the height to expand based on the content.
+             Adds equal margins on both sides of the card.
+             Adds spacing above and below the card.
+             Uses rounded corners and elevation.
+             Adds a thin gray border around the card. -->
+		<com.google.android.material.card.MaterialCardView
+            android:id="@+id/smsCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="32dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="24dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="8dp"
+            app:strokeColor="#DDDDDD"
+            app:strokeWidth="1dp">
+
+			<!-- Arranges the permission information and buttons vertically.
+                 Uses the full available width of the card.
+                 Allows the height to adjust when elements are shown or hidden.
+                 Adds 30dp of padding between the content and card edges. -->
+			<LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="30dp">
+
+				<!-- Explain why SMS permission is needed. -->
+				<!-- Informs the user why the application requests SMS permission.
+                     Helps the user understand the purpose of SMS reminders.
+                     Retrieves the message from the string resources.
+                     Uses the full available width of the card.
+                     Centers the text within the element.
+                     Uses dark text for readability. -->
+				<TextView
+                    android:id="@+id/tvSmsMessage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="@string/sms_message"
+                    android:textColor="#212121"
+                    android:textSize="16sp" />
+
+				<!-- Explain what happens if permission is denied. -->
+				<!-- Provides additional information about declining SMS permission.
+                     Informs the user that SMS notifications are optional.
+                     Retrieves the information from the string resources.
+                     Adds 20dp of spacing below the previous message.
+                     Centers the text within the element.
+                     Uses smaller, gray text to distinguish the additional information. -->
+				<TextView
+                    android:id="@+id/tvPermissionInfo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:gravity="center"
+                    android:text="@string/sms_permission_info"
+                    android:textColor="#666666"
+                    android:textSize="14sp" />
+
+				<!-- Shows the user's SMS permission choice. -->
+				<!-- Displays whether SMS notifications are enabled or disabled.
+                     Uses an ID so SmsPermissionActivity can update the message.
+                     The message is assigned by the activity after the user makes a choice.
+                     Adds spacing below the permission information.
+                     Centers the status message within the element.
+                     Uses bold, purple text to distinguish the status message.
+                     Hidden by default until the user makes a permission choice.
+                     Does not occupy layout space while hidden. -->
+				<TextView
+                    android:id="@+id/tvSmsStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:gravity="center"
+                    android:textColor="#6750A4"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+				<!-- Allow permission. -->
+				<!-- Allows the user to enable SMS notifications.
+                     Uses an ID so SmsPermissionActivity can handle button selections.
+                     Provides access to the Android SMS permission request.
+                     Uses the available width within the specified margins.
+                     Adds 32dp of spacing above the button.
+                     Uses equal margins on both sides of the button.
+                     Retrieves the button label from the string resources.
+                     Preserves the capitalization of the button label. -->
+				<Button
+                    android:id="@+id/btnAllowSms"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="28dp"
+                    android:layout_marginTop="32dp"
+                    android:layout_marginEnd="28dp"
+                    android:text="@string/allow_sms"
+                    android:textAllCaps="false" />
+
+				<!-- Continue without notifications. -->
+				<!-- Allows the user to decline SMS notifications.
+                     Uses an ID so SmsPermissionActivity can handle the selection.
+                     Allows the application to be used without SMS notifications.
+                     The activity saves the user's SMS preference as disabled.
+                     Adds 14dp of spacing below the Allow button.
+                     Maintains consistent button width and side margins.
+                     Retrieves the button label from the string resources.
+                     Preserves the capitalization of the button label. -->
+				<Button
+                    android:id="@+id/btnDenySms"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="28dp"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginEnd="28dp"
+                    android:text="@string/continue_without_notifications"
+                    android:textAllCaps="false" />
+
+				<!-- Continues to the Upcoming Events screen. -->
+				<!-- Allows the user to continue after making an SMS permission choice.
+                     Uses an ID so SmsPermissionActivity can handle navigation.
+                     Provides access to the upcoming events screen.
+                     Maintains consistent button width and spacing.
+                     Retrieves the Continue label from the string resources.
+                     Preserves the capitalization of the button label.
+                     Hidden by default until the user makes a permission choice.
+                     Does not occupy layout space while hidden. -->
+				<Button
+                    android:id="@+id/btnContinue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="28dp"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginEnd="28dp"
+                    android:text="@string/continue_button"
+                    android:textAllCaps="false"
+                    android:visibility="gone" />
+
+			</LinearLayout>
+
+		</com.google.android.material.card.MaterialCardView>
+
+	</LinearLayout>
+
+</ScrollView>

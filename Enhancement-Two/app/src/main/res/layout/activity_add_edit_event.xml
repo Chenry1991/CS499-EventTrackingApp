@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Allows the event form to scroll when its content exceeds the screen height. -->
+<!-- Defines the Android, Material Design, and layout preview namespaces. -->
+<!-- Uses a light background and fills the available screen space. -->
+<!-- Associates the layout preview with AddEditEventActivity. -->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F7FA"
+    android:fillViewport="true"
+    tools:context=".AddEditEventActivity">
+
+	<!-- Groups the screen elements into a vertical layout. -->
+	<!-- Adds padding around the screen content. -->
+	<LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+		<!-- Screen title. -->
+		<!-- Retrieves the title from the string resources. -->
+		<!-- Centers the title horizontally and displays it in bold purple text. -->
+		<TextView
+            android:id="@+id/tvAddEditEventTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="28dp"
+            android:text="@string/add_edit_event"
+            android:textColor="#6750A4"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+
+		<!-- Screen instructions. -->
+		<!-- Provides instructions for entering event information. -->
+		<!-- Centers the instructions below the screen title. -->
+		<!-- Adds spacing between the title and instructions. -->
+		<TextView
+            android:id="@+id/tvAddEditEventInstructions"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:text="@string/event_instructions"
+            android:textColor="#444444"
+            android:textSize="16sp" />
+
+		<!-- Purple divider. -->
+		<!-- Separates the screen instructions from the event form. -->
+		<!-- Uses a fixed width and height to maintain a consistent appearance. -->
+		<View
+            android:layout_width="210dp"
+            android:layout_height="2dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:background="#6750A4" />
+
+		<!-- Notice shown only when editing an existing recurring series. -->
+		<!-- Informs the user that changes affect the entire recurring series. -->
+		<!-- Uses a light purple background to distinguish the notice. -->
+		<!-- Adds padding around the notice text. -->
+		<!-- Hides the notice by default until it is needed. -->
+		<TextView
+            android:id="@+id/tvRecurringEditNotice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="18dp"
+            android:layout_marginEnd="20dp"
+            android:background="#EDE7F6"
+            android:gravity="center"
+            android:padding="14dp"
+            android:text="@string/recurring_edit_notice"
+            android:textColor="#4527A0"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+		<!-- Card that groups the event fields. -->
+		<!-- Expands to accommodate the event form content. -->
+		<!-- Adds margins around the outside of the card. -->
+		<!-- Uses a white background and rounded corners. -->
+		<!-- Adds elevation and a border to separate the card from the background. -->
+		<com.google.android.material.card.MaterialCardView
+            android:id="@+id/eventFormCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="22dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="24dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="8dp"
+            app:strokeColor="#DDDDDD"
+            app:strokeWidth="1dp">
+
+			<!-- Arranges the event fields and buttons vertically. -->
+			<!-- Adds padding between the card edges and its content. -->
+			<LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+				<!-- Event name. -->
+				<!-- Provides a field for entering the event name. -->
+				<!-- Displays a hint when the field is empty. -->
+				<!-- Excludes the field from Android autofill. -->
+				<!-- Supports capitalization at the beginning of sentences. -->
+				<!-- Sets a minimum height to make the field easier to select. -->
+				<EditText
+                    android:id="@+id/etEventName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/event_name"
+                    android:importantForAutofill="no"
+                    android:inputType="textCapSentences"
+                    android:minHeight="48dp"
+                    android:textColor="#212121"
+                    android:textColorHint="#6750A4" />
+
+				<!-- Event date. -->
+				<!-- Displays the selected event date. -->
+				<!-- Prevents direct keyboard input into the date field. -->
+				<!-- Allows the activity to handle date selection using a date picker. -->
+				<!-- Adds spacing above the field. -->
+				<!-- Excludes the field from Android autofill. -->
+				<EditText
+                    android:id="@+id/etEventDate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:focusable="false"
+                    android:hint="@string/event_date"
+                    android:importantForAutofill="no"
+                    android:inputType="date"
+                    android:minHeight="48dp"
+                    android:textColor="#212121"
+                    android:textColorHint="#6750A4" />
+
+				<!-- Event time. -->
+				<!-- Displays the selected event time. -->
+				<!-- Prevents direct keyboard input into the time field. -->
+				<!-- Allows the activity to handle time selection using a time picker. -->
+				<!-- Maintains consistent spacing and field height. -->
+				<!-- Excludes the field from Android autofill. -->
+				<EditText
+                    android:id="@+id/etEventTime"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:focusable="false"
+                    android:hint="@string/event_time"
+                    android:importantForAutofill="no"
+                    android:inputType="time"
+                    android:minHeight="48dp"
+                    android:textColor="#212121"
+                    android:textColorHint="#6750A4" />
+
+				<!-- Additional event details. -->
+				<!-- Provides a larger field for entering additional information. -->
+				<!-- Supports multiple lines of text. -->
+				<!-- Aligns entered text to the top and start of the field. -->
+				<!-- Adds padding above the entered text. -->
+				<!-- Excludes the field from Android autofill. -->
+				<EditText
+                    android:id="@+id/etEventDetails"
+                    android:layout_width="match_parent"
+                    android:layout_height="120dp"
+                    android:layout_marginTop="16dp"
+                    android:gravity="top|start"
+                    android:hint="@string/event_details"
+                    android:importantForAutofill="no"
+                    android:inputType="textCapSentences|textMultiLine"
+                    android:paddingTop="12dp"
+                    android:textColor="#212121"
+                    android:textColorHint="#6750A4" />
+
+				<!-- Allows users to select a recurrence frequency. -->
+				<!-- Displays the label above the recurrence dropdown. -->
+				<!-- Associates the label with the recurrence spinner for accessibility. -->
+				<!-- Uses bold text to distinguish the recurrence setting. -->
+				<TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    android:labelFor="@id/spRepeat"
+                    android:text="@string/repeat_label"
+                    android:textColor="#212121"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+				<!-- Displays the available recurrence frequencies. -->
+				<!-- Retrieves the options from the event_repeat_options string array. -->
+				<!-- The array contains None, Daily, Weekly, and Monthly. -->
+				<!-- The option order must match the Java frequency mapping. -->
+				<!-- Displays the available options in a dropdown menu. -->
+				<Spinner
+                    android:id="@+id/spRepeat"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:entries="@array/event_repeat_options"
+                    android:spinnerMode="dropdown" />
+
+				<!-- Optional recurrence end date. -->
+				<!-- Groups the recurrence end date label, field, and clear button. -->
+				<!-- Arranges the controls vertically. -->
+				<!-- Hides the container by default. -->
+				<!-- The activity displays this container when recurrence is selected. -->
+				<LinearLayout
+                    android:id="@+id/repeatEndContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+					<!-- Displays the optional recurrence end date label. -->
+					<!-- Associates the label with the end date field for accessibility. -->
+					<!-- Uses bold text to identify the setting. -->
+					<TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:labelFor="@id/etRepeatEndDate"
+                        android:text="@string/repeat_until_label"
+                        android:textColor="#212121"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+					<!-- Displays the selected recurrence end date. -->
+					<!-- Prevents direct keyboard input into the field. -->
+					<!-- Allows the activity to handle selection using a date picker. -->
+					<!-- Displays a hint explaining that the end date is optional. -->
+					<!-- An empty end date allows the recurring series to continue. -->
+					<!-- Excludes the field from Android autofill. -->
+					<EditText
+                        android:id="@+id/etRepeatEndDate"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:focusable="false"
+                        android:hint="@string/repeat_end_hint"
+                        android:importantForAutofill="no"
+                        android:inputType="date"
+                        android:minHeight="48dp"
+                        android:textColor="#212121"
+                        android:textColorHint="#6750A4" />
+
+					<!-- Provides a button for clearing the recurrence end date. -->
+					<!-- Allows the series to continue without a specified end date. -->
+					<!-- Aligns the button to the end of the container. -->
+					<!-- Preserves the capitalization defined in the string resource. -->
+					<Button
+                        android:id="@+id/btnClearRepeatEnd"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end"
+                        android:text="@string/clear_repeat_end"
+                        android:textAllCaps="false" />
+
+				</LinearLayout>
+
+				<!-- Saves a new event or changes made. -->
+				<!-- Provides access to the event validation and saving process. -->
+				<!-- Adds horizontal margins to keep the button within the form. -->
+				<!-- Adds spacing between the form fields and the button. -->
+				<!-- Preserves the capitalization defined in the string resource. -->
+				<Button
+                    android:id="@+id/btnSaveEvent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="28dp"
+                    android:layout_marginTop="28dp"
+                    android:layout_marginEnd="28dp"
+                    android:text="@string/save"
+                    android:textAllCaps="false" />
+
+				<!-- Deletes an existing event. -->
+				<!-- Provides access to the event deletion process. -->
+				<!-- The activity determines the available deletion options. -->
+				<!-- Maintains consistent button width and spacing. -->
+				<!-- Preserves the capitalization defined in the string resource. -->
+				<Button
+                    android:id="@+id/btnDeleteEvent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="28dp"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginEnd="28dp"
+                    android:text="@string/delete"
+                    android:textAllCaps="false" />
+
+				<!-- Returns without saving. -->
+				<!-- Allows the user to leave the event form without saving changes. -->
+				<!-- Maintains consistent button width and spacing. -->
+				<!-- Preserves the capitalization defined in the string resource. -->
+				<Button
+                    android:id="@+id/btnCancelEvent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="28dp"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginEnd="28dp"
+                    android:text="@string/cancel"
+                    android:textAllCaps="false" />
+
+			</LinearLayout>
+
+		</com.google.android.material.card.MaterialCardView>
+
+	</LinearLayout>
+
+</ScrollView>

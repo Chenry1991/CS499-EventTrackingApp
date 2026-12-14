@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Stores the text resources used throughout the application.
+     Keeps displayed text separate from the Java code and layout files.
+     Allows text to be updated in one location.
+     Supports future translation into other languages. -->
+<resources>
+
+	<!-- Application name. -->
+	<!-- Defines the application name used by Android. -->
+	<string name="app_name">EventTrackingApp</string>
+
+	<!-- Login screen. -->
+
+	<!-- Displays the application title on the login screen. -->
+	<string name="event_tracker_title">Event Tracker</string>
+
+	<!-- Displays the welcome message below the application title. -->
+	<string name="welcome_back">Welcome Back</string>
+
+	<!-- Provides the hint for the username input field. -->
+	<string name="username">Username</string>
+
+	<!-- Provides the hint for the password input field. -->
+	<string name="password">Password</string>
+
+	<!-- Provides the label for the login button. -->
+	<string name="log_in">Log In</string>
+
+	<!-- Provides the label for the Create Account button and screen title. -->
+	<string name="create_account">Create Account</string>
+
+	<!-- Create Account screen. -->
+
+	<!-- Provides instructions for completing the account creation form. -->
+	<string name="account_instructions">Enter your information in the fields below</string>
+
+	<!-- Provides the hint for the password confirmation field. -->
+	<string name="confirm_password">Confirm Password</string>
+
+	<!-- Provides the hint for the phone number input field. -->
+	<string name="phone_number">Phone Number</string>
+
+	<!-- Informs the user of the minimum username length. -->
+	<string name="username_requirements">Must be 5+ characters.</string>
+
+	<!-- Informs the user of the password length and character requirements. -->
+	<string name="password_requirements">Must be 8+ characters with a letter, number, and symbol.</string>
+
+	<!-- Informs the user of the required phone number format. -->
+	<string name="phone_requirements">Must be a 10-digit U.S. phone number.</string>
+
+	<!-- Provides a reusable label for cancellation buttons. -->
+	<string name="cancel">Cancel</string>
+
+	<!-- Upcoming Events screen. -->
+
+	<!-- Displays the title of the upcoming events screen. -->
+	<string name="upcoming_events">Upcoming Events</string>
+
+	<!-- Explains the purpose of the upcoming events screen. -->
+	<string name="upcoming_events_instructions">View and manage your scheduled events</string>
+
+	<!-- Provides the label for the button used to create a new event. -->
+	<string name="add_event">Add Event</string>
+
+	<!-- Provides the heading for the event name column. -->
+	<string name="event">Event</string>
+
+	<!-- Provides the heading for the event date column. -->
+	<string name="date">Date</string>
+
+	<!-- Provides the heading for the event time column. -->
+	<string name="time">Time</string>
+
+	<!-- Provides the heading for the event action column. -->
+	<string name="action">Action</string>
+
+	<!-- Provides the label for buttons used to edit or delete events. -->
+	<string name="edit_delete">Edit/Delete</string>
+
+	<!-- Displays a message when there are no events to display. -->
+	<string name="no_events">No events to display.</string>
+
+	<!-- Provides the label for the Delete button. -->
+	<string name="delete">Delete</string>
+
+	<!-- Provides the label for the button used to log out. -->
+	<string name="log_out">Log Out</string>
+
+	<!-- Add/Edit Event screen. -->
+
+	<!-- Displays the title of the add and edit event screen. -->
+	<string name="add_edit_event">Add or Edit Event</string>
+
+	<!-- Provides instructions for completing the event form. -->
+	<string name="event_instructions">Enter the information for your event</string>
+
+	<!-- Provides the hint for the event name input field. -->
+	<string name="event_name">Event Name</string>
+
+	<!-- Provides the hint for the event date field. -->
+	<string name="event_date">Event Date</string>
+
+	<!-- Provides the hint for the event time field. -->
+	<string name="event_time">Event Time</string>
+
+	<!-- Provides the hint for the additional event details field. -->
+	<string name="event_details">Event Details</string>
+
+	<!-- Provides the label for the button used to save event information. -->
+	<string name="save">Save</string>
+
+	<!-- Recurring events. -->
+
+	<!-- Provides the label for the recurrence frequency dropdown. -->
+	<string name="repeat_label">Repeat</string>
+
+	<!-- Provides the label for the optional recurrence end date field. -->
+	<string name="repeat_until_label">Repeat Until (Optional)</string>
+
+	<!-- Explains that a recurring event can continue without an end date.
+         Displayed when no recurrence end date has been selected. -->
+	<string name="repeat_end_hint">No end date (repeats forever)</string>
+
+	<!-- Provides the label for the button used to remove the recurrence end date. -->
+	<string name="clear_repeat_end">Clear End Date</string>
+
+	<!-- Informs the user that editing a recurring event affects the entire series.
+         Helps prevent users from unintentionally changing other occurrences. -->
+	<string name="recurring_edit_notice">Changes to this event will apply to the entire recurring series, not just this occurrence.</string>
+
+	<!-- Recurrence options must match the Java frequency order. -->
+	<!-- Defines the options displayed in the recurrence dropdown.
+         The activity uses the selected position to determine the frequency.
+         The order must remain consistent with the Java code. -->
+	<string-array name="event_repeat_options">
+
+		<!-- Position 0: Creates a one-time event without recurrence. -->
+		<item>None</item>
+
+		<!-- Position 1: Repeats the event every day. -->
+		<item>Daily</item>
+
+		<!-- Position 2: Repeats the event every week. -->
+		<item>Weekly</item>
+
+		<!-- Position 3: Repeats the event monthly on the same day of the month. -->
+		<item>Monthly</item>
+
+	</string-array>
+
+	<!-- SMS Permission screen. -->
+
+	<!-- Displays the title of the SMS permission screen. -->
+	<string name="sms_notifications">SMS Notifications</string>
+
+	<!-- Provides instructions for selecting an SMS notification preference. -->
+	<string name="sms_instructions">Choose how you would like to receive reminders</string>
+
+	<!-- Explains the purpose of SMS reminders.
+         Informs the user why the application requires SMS permission. -->
+	<string name="sms_message">
+		Event Tracker can send a text message reminder on the day of your scheduled event.
+		To do this, the application needs permission to send SMS messages.
+	</string>
+
+	<!-- Explains what happens when the user declines SMS permission.
+         Informs the user that other application features remain available.
+         Clarifies that SMS reminders are optional. -->
+	<string name="sms_permission_info">
+		If you choose not to allow SMS access, the application will continue to work normally,
+		but text message reminders will not be available.
+	</string>
+
+	<!-- Provides the label for the button used to request SMS permission. -->
+	<string name="allow_sms">Allow SMS Notifications</string>
+
+	<!-- Provides the label for the button used to decline SMS notifications. -->
+	<string name="continue_without_notifications">Continue Without Notifications</string>
+
+	<!-- Provides the label for the button used to continue to the upcoming events screen. -->
+	<string name="continue_button">Continue</string>
+
+	<!-- Displays a confirmation message when SMS notifications are enabled. -->
+	<string name="sms_enabled">SMS notifications are enabled.</string>
+
+	<!-- Displays a confirmation message when SMS notifications are disabled. -->
+	<string name="sms_disabled">SMS notifications are disabled.</string>
+
+</resources>

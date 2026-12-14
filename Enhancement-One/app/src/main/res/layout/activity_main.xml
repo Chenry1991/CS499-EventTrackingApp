@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Main layout for the login screen.
+     Uses constraints to position elements relative to each other.
+     Fills the available screen space.
+     Uses a light background and adds 24dp of padding around the content.
+     Associates the layout with MainActivity in the layout editor. -->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F7FA"
+    android:padding="24dp"
+    tools:context=".MainActivity">
+
+	<!-- App title. -->
+	<!-- Displays the Event Tracker application title.
+         Retrieves the title from the string resources.
+         Uses a large, bold, purple font.
+         Adds 60dp of spacing above the title.
+         Centers the title horizontally using the parent constraints. -->
+	<TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="60dp"
+        android:text="@string/event_tracker_title"
+        android:textColor="#6750A4"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+	<!-- Welcome message. -->
+	<!-- Displays a welcome message when the login screen is opened.
+         Retrieves the message from the string resources.
+         Uses a smaller, dark gray font.
+         Adds 12dp of spacing below the application title.
+         Centers the message horizontally on the screen. -->
+	<TextView
+        android:id="@+id/tvWelcome"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/welcome_back"
+        android:textColor="#444444"
+        android:textSize="18sp"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+	<!-- Purple divider under the welcome message. -->
+	<!-- Visually separates the screen heading from the login form.
+         Uses a fixed width of 102dp and a height of 2dp.
+         Uses the same purple color as the application title.
+         Adds spacing below the welcome message.
+         Centers the divider horizontally using the parent constraints. -->
+	<View
+        android:id="@+id/divider"
+        android:layout_width="102dp"
+        android:layout_height="2dp"
+        android:background="#6750A4"
+        android:layout_marginTop="12dp"
+        app:layout_constraintTop_toBottomOf="@id/tvWelcome"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+	<!-- Card that groups the login controls. -->
+	<!-- Provides a white container for the login fields and buttons.
+         Uses the available width between the start and end constraints.
+         Allows the height to expand based on the content.
+         Adds equal margins on both sides of the card.
+         Positions the card below the welcome message.
+         Uses rounded corners and elevation to distinguish the card.
+         Adds a thin gray border around the card. -->
+	<com.google.android.material.card.MaterialCardView
+        android:id="@+id/loginCard"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="36dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        app:cardBackgroundColor="#FFFFFF"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="8dp"
+        app:strokeColor="#DDDDDD"
+        app:strokeWidth="1dp"
+        app:layout_constraintTop_toBottomOf="@id/tvWelcome"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+		<!-- Arranges the login fields and buttons vertically inside the card.
+             Uses the full available width of the card.
+             Allows the height to expand based on the content.
+             Adds 30dp of padding between the controls and card edges. -->
+		<LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="30dp">
+
+			<!-- Username. -->
+			<!-- Allows the user to enter their existing username.
+                 Uses an ID so MainActivity can retrieve the entered value.
+                 Identifies the field as a username for autofill services.
+                 Displays a username hint when the field is empty.
+                 Enables standard text input.
+                 Provides a minimum field height of 48dp.
+                 Uses dark text and a purple hint. -->
+			<EditText
+                android:id="@+id/etUsername"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints="username"
+                android:hint="@string/username"
+                android:importantForAutofill="yes"
+                android:inputType="text"
+                android:minHeight="48dp"
+                android:textColor="#212121"
+                android:textColorHint="#6750A4" />
+
+			<!-- Password. -->
+			<!-- Allows the user to enter their existing password.
+                 Uses an ID so MainActivity can retrieve the entered password.
+                 Adds 16dp of spacing below the username field.
+                 Identifies the field as a password for autofill services.
+                 Displays a password hint when the field is empty.
+                 Uses password input to hide the entered characters.
+                 Maintains consistent field height and text colors. -->
+			<EditText
+                android:id="@+id/etPassword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:autofillHints="password"
+                android:hint="@string/password"
+                android:importantForAutofill="yes"
+                android:inputType="textPassword"
+                android:minHeight="48dp"
+                android:textColor="#212121"
+                android:textColorHint="#6750A4" />
+
+			<!-- Log In button. -->
+			<!-- Allows the user to submit their login credentials.
+                 Uses an ID so MainActivity can handle button selections.
+                 Triggers credential validation through the activity.
+                 Uses the available width within the specified margins.
+                 Adds 28dp of spacing below the password field.
+                 Uses equal margins on both sides of the button.
+                 Retrieves the button label from the string resources.
+                 Preserves the capitalization of the Log In label. -->
+			<Button
+                android:id="@+id/btnLogin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="28dp"
+                android:layout_marginTop="28dp"
+                android:layout_marginEnd="28dp"
+                android:text="@string/log_in"
+                android:textAllCaps="false"/>
+
+			<!-- Create Account button. -->
+			<!-- Allows users without an existing account to register.
+                 Uses an ID so MainActivity can handle button selections.
+                 Provides access to the account creation screen.
+                 Adds 14dp of spacing below the Log In button.
+                 Maintains consistent button width and side margins.
+                 Retrieves the button label from the string resources.
+                 Preserves the capitalization of the Create Account label. -->
+			<Button
+                android:id="@+id/btnCreateAccount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="28dp"
+                android:layout_marginTop="14dp"
+                android:layout_marginEnd="28dp"
+                android:text="@string/create_account"
+                android:textAllCaps="false"/>
+
+		</LinearLayout>
+
+	</com.google.android.material.card.MaterialCardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

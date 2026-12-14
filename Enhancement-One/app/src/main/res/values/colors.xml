@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Stores reusable color resources for the application.
+     Allows colors to be referenced by name in other resource files.
+     Uses hexadecimal values that include opacity. -->
+<resources>
+
+	<!-- Defines the fully opaque black color. -->
+	<color name="black">#FF000000</color>
+
+	<!-- Defines the fully opaque white color. -->
+	<color name="white">#FFFFFFFF</color>
+
+</resources>

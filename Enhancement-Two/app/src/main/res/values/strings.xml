@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Application name. -->
+	<string name="app_name">EventTrackingApp</string>
+
+	<!-- Login screen. -->
+
+	<!-- Displays the application title on the login screen. -->
+	<string name="event_tracker_title">Event Tracker</string>
+
+	<!-- Displays the welcome message. -->
+	<string name="welcome_back">Welcome Back</string>
+
+	<!-- Identifies the username input field. -->
+	<string name="username">Username</string>
+
+	<!-- Identifies the password input field. -->
+	<string name="password">Password</string>
+
+	<!-- Displays the text on the login button. -->
+	<string name="log_in">Log In</string>
+
+	<!-- Displays the text on the account creation button. -->
+	<string name="create_account">Create Account</string>
+
+	<!-- Create Account screen. -->
+
+	<!-- Provides instructions for creating an account. -->
+	<string name="account_instructions">Enter your information in the fields below</string>
+
+	<!-- Identifies the password confirmation field. -->
+	<string name="confirm_password">Confirm Password</string>
+
+	<!-- Identifies the phone number input field. -->
+	<string name="phone_number">Phone Number</string>
+
+	<!-- Informs the user of the minimum username length. -->
+	<string name="username_requirements">Must be 5+ characters.</string>
+
+	<!-- Informs the user of the password requirements. -->
+	<string name="password_requirements">Must be 8+ characters with a letter, number, and symbol.</string>
+
+	<!-- Informs the user of the required phone number format. -->
+	<string name="phone_requirements">Must be a 10-digit U.S. phone number.</string>
+
+	<!-- Displays the text used to cancel an action. -->
+	<string name="cancel">Cancel</string>
+
+	<!-- Displays the text used to apply selected settings. -->
+	<string name="apply">Apply</string>
+
+	<!-- Event filtering and sorting options. -->
+
+	<!-- Displays the title of the filtering and sorting dialog. -->
+	<string name="filter_sort">Filter &amp; Sort</string>
+
+	<!-- Identifies the available event filtering options. -->
+	<string name="filter_events">Filter Events</string>
+
+	<!-- Identifies the available event sorting options. -->
+	<string name="sort_events">Sort Events</string>
+
+	<!-- Displays the option to include all loaded events. -->
+	<string name="all_events">All Events</string>
+
+	<!-- Displays the option to include only non-recurring events. -->
+	<string name="one_time_events">One-Time Events</string>
+
+	<!-- Displays the option to include only recurring events. -->
+	<string name="recurring_events">Recurring Events</string>
+
+	<!-- Displays the option to sort events from earliest to latest. -->
+	<string name="sort_date_ascending">Date: Earliest First</string>
+
+	<!-- Displays the option to sort events from latest to earliest. -->
+	<string name="sort_date_descending">Date: Latest First</string>
+
+	<!-- Displays the option to sort event names alphabetically. -->
+	<string name="sort_name_ascending">Name: A-Z</string>
+
+	<!-- Displays the option to sort event names in reverse alphabetical order. -->
+	<string name="sort_name_descending">Name: Z-A</string>
+
+	<!-- Displays the currently selected filter and sorting order. -->
+	<!-- The first placeholder receives the selected filtering option. -->
+	<!-- The second placeholder receives the selected sorting option. -->
+	<string name="filter_sort_summary">Showing: %1$s | Sort: %2$s</string>
+
+	<!-- Upcoming Events screen. -->
+
+	<!-- Displays the title of the upcoming events screen. -->
+	<string name="upcoming_events">Upcoming Events</string>
+
+	<!-- Provides instructions for viewing and managing events. -->
+	<string name="upcoming_events_instructions">View and manage your scheduled events</string>
+
+	<!-- Displays the text on the button used to create an event. -->
+	<string name="add_event">Add Event</string>
+
+	<!-- Identifies the event name column. -->
+	<string name="event">Event</string>
+
+	<!-- Identifies the event date column. -->
+	<string name="date">Date</string>
+
+	<!-- Identifies the event time column. -->
+	<string name="time">Time</string>
+
+	<!-- Identifies the column containing event management actions. -->
+	<string name="action">Action</string>
+
+	<!-- Displays the text on the event management button. -->
+	<string name="edit_delete">Edit/Delete</string>
+
+	<!-- Displays a message when no events are available to display. -->
+	<!-- This can also occur when no events match the search or filter. -->
+	<string name="no_events">No events to display.</string>
+
+	<!-- Displays the text used to delete an event. -->
+	<string name="delete">Delete</string>
+
+	<!-- Displays the text on the logout button. -->
+	<string name="log_out">Log Out</string>
+
+	<!-- Add/Edit Event screen. -->
+
+	<!-- Displays the title of the event management screen. -->
+	<string name="add_edit_event">Add or Edit Event</string>
+
+	<!-- Provides instructions for entering event information. -->
+	<string name="event_instructions">Enter the information for your event</string>
+
+	<!-- Identifies the event name input field. -->
+	<string name="event_name">Event Name</string>
+
+	<!-- Identifies the event date selection field. -->
+	<string name="event_date">Event Date</string>
+
+	<!-- Identifies the event time selection field. -->
+	<string name="event_time">Event Time</string>
+
+	<!-- Identifies the field used to enter additional event information. -->
+	<string name="event_details">Event Details</string>
+
+	<!-- Displays the text on the button used to save an event. -->
+	<string name="save">Save</string>
+
+	<!-- Recurring events. -->
+
+	<!-- Identifies the recurrence frequency selection. -->
+	<string name="repeat_label">Repeat</string>
+
+	<!-- Identifies the optional recurrence end date field. -->
+	<string name="repeat_until_label">Repeat Until (Optional)</string>
+
+	<!-- Explains that a recurring series can continue without an end date. -->
+	<string name="repeat_end_hint">No end date (repeats forever)</string>
+
+	<!-- Displays the text on the button used to remove the recurrence end date. -->
+	<string name="clear_repeat_end">Clear End Date</string>
+
+	<!-- Informs the user that editing a recurring event affects the entire series. -->
+	<string name="recurring_edit_notice">Changes to this event will apply to the entire recurring series, not just this occurrence.</string>
+
+	<!-- Recurrence options must match the Java frequency order. -->
+	<!-- Stores the available recurrence options in an ordered array. -->
+	<string-array name="event_repeat_options">
+
+		<!-- Index 0 represents a one-time event. -->
+		<item>None</item>
+
+		<!-- Index 1 represents an event that repeats every day. -->
+		<item>Daily</item>
+
+		<!-- Index 2 represents an event that repeats every week. -->
+		<item>Weekly</item>
+
+		<!-- Index 3 represents an event that repeats monthly. -->
+		<item>Monthly</item>
+
+	</string-array>
+
+	<!-- SMS Permission screen. -->
+
+	<!-- Displays the title of the SMS permission screen. -->
+	<string name="sms_notifications">SMS Notifications</string>
+
+	<!-- Provides instructions for selecting a notification preference. -->
+	<string name="sms_instructions">Choose how you would like to receive reminders</string>
+
+	<!-- Explains why the application requests SMS permission. -->
+	<!-- Informs the user that reminders are sent on scheduled event dates. -->
+	<string name="sms_message">
+		Event Tracker can send a text message reminder on the day of your scheduled event.
+		To do this, the application needs permission to send SMS messages.
+	</string>
+
+	<!-- Explains how declining SMS permission affects the application. -->
+	<!-- Informs the user that other application features remain available. -->
+	<string name="sms_permission_info">
+		If you choose not to allow SMS access, the application will continue to work normally,
+		but text message reminders will not be available.
+	</string>
+
+	<!-- Displays the text on the button used to enable SMS notifications. -->
+	<string name="allow_sms">Allow SMS Notifications</string>
+
+	<!-- Displays the text on the button used to decline SMS notifications. -->
+	<string name="continue_without_notifications">Continue Without Notifications</string>
+
+	<!-- Displays the text on the button used to continue to the event list. -->
+	<string name="continue_button">Continue</string>
+
+	<!-- Displays confirmation when SMS notifications are enabled. -->
+	<string name="sms_enabled">SMS notifications are enabled.</string>
+
+	<!-- Displays confirmation when SMS notifications are disabled. -->
+	<string name="sms_disabled">SMS notifications are disabled.</string>
+
+</resources>
